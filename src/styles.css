@@ -465,3 +465,37 @@ html{scroll-behavior:auto}body.menu-open{overflow:hidden}.hamburger,.mobile-quot
   .mobile-quote{display:flex;margin-top:18px;width:100%;height:52px}
   .quote{height:52px;padding:0 18px}
 }
+
+/* Enquiry form: validation, honeypot and sent state */
+.field.has-error input{border-color:#e24c37}.field-error{display:block;color:#e24c37;font-size:13px;font-weight:700;margin-top:8px}
+.form-error{background:#fdecea;border:1px solid #f5c2bc;color:#a12c1d;font-weight:700;padding:14px 18px;margin:0 0 12px;line-height:1.5}.form-error a{color:inherit;text-decoration:underline}
+.submit-btn:disabled{opacity:.7;cursor:wait;transform:none;box-shadow:none}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
+.enquiry-sent{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.enquiry-sent>svg{color:#24b866;margin-bottom:18px}.enquiry-sent>p{max-width:460px;line-height:1.6}.enquiry-sent .submit-btn{text-decoration:none;max-width:420px}
+
+/* Company registration details on About page */
+.reg-details{margin-top:22px;border:1px solid #dce2ea;background:#fff;padding:22px 24px}
+.reg-title{display:flex;align-items:center;gap:8px;color:#1f4479;font-size:12px;font-weight:900;letter-spacing:2px;margin-bottom:14px}
+.reg-badge{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #eef2f7}
+.reg-badge:first-of-type{border-top:0}
+.reg-label{color:#9aa3b1;font-size:12px;font-weight:900;letter-spacing:.6px}
+.reg-badge strong{color:#111827;font-size:14px;font-weight:800}
+
+/* Client logos strip */
+.client-logos{padding:50px 0 60px;border-top:1px solid #e5e9f0;border-bottom:1px solid #e5e9f0;background:#fafbfc}
+.client-logos .eyebrow{margin-bottom:34px}
+.logo-row{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center}
+.client-logo-item{flex:0 0 auto;background:#fff;border:1px solid #dce2ea;padding:22px 36px;min-width:240px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.client-logo-item span{display:block;text-align:center;color:#374151;font-size:16px;font-weight:800;letter-spacing:.3px}
+
+/* Products & Supply Portfolio */
+.products{padding:90px 0;background:#fff}
+.products h2{font-family:'Barlow Condensed',Inter,sans-serif;font-size:58px;line-height:.96;color:#111827;margin:18px 0 22px}
+.products-sub{max-width:900px;color:#4b5563;font-size:18px;line-height:1.75;font-weight:600;margin:0 auto 54px;text-align:center}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.product-card{background:#f7f8fa;border:1px solid #e5e9f0;padding:38px 32px;transition:transform .25s ease,box-shadow .25s ease}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(15,23,42,.1)}
+.product-icon{width:56px;height:56px;background:#eef1f5;color:#1f4479;display:grid;place-items:center;margin-bottom:22px;border-radius:12px}
+.product-card h3{font-family:'Barlow Condensed',Inter,sans-serif;font-size:26px;color:#111827;margin:0 0 12px}
+.product-card p{font-size:15px;line-height:1.65;color:#4b5563;font-weight:600;margin:0}
+@media(max-width:900px){.products h2{font-size:46px}.product-grid{grid-template-columns:1fr}}
