@@ -21,18 +21,12 @@ function hasWebGL() {
   }
 }
 
-// Gates heavy WebGL scenes off phones/low-end devices and reduced-motion users.
-// Desktop/tablet (>900px, matching the site's own nav breakpoint) with WebGL gets the 3D layer.
+// Gates the WebGL layer: needs WebGL and no reduced-motion preference.
+// Phones get it too (the particle scene halves its point count on small screens).
 export function useCanUse3D() {
   const reducedMotion = usePrefersReducedMotion();
-  const [wide, setWide] = useState(() => window.innerWidth > 900);
-  useEffect(() => {
-    const onResize = () => setWide(window.innerWidth > 900);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
   const [webgl] = useState(hasWebGL);
-  return wide && webgl && !reducedMotion;
+  return webgl && !reducedMotion;
 }
 
 export function useMagnetic(strength = 0.3) {
