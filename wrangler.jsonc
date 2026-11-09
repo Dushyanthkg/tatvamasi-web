@@ -1,0 +1,12 @@
+{
+  // Static site: Cloudflare runs `npm run build`, then serves the Vite output in ./dist.
+  // Having this file stops Wrangler's auto-config from rewriting vite.config.ts on deploy.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tatvamasi-web",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // React Router: unknown paths (e.g. /about) load index.html
+    "not_found_handling": "single-page-application"
+  }
+}
