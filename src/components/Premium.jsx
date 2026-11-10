@@ -49,11 +49,13 @@ export function Preloader() {
     if (done.current) return;
     done.current = true;
     safeSession(false, 'tm-loaded', '1');
+    // Unlock page scroll as the curtain lifts (touch scrolling is native, so a leftover lock freezes phones).
+    const unlock = () => { document.body.classList.remove('is-loading'); markReady(); };
     const el = root.current;
-    if (!el) { markReady(); return; }
+    if (!el) { unlock(); return; }
     gsap.timeline()
       .to(el.querySelectorAll('.pl-row'), { yPercent: -120, opacity: 0, duration: 0.6, ease: 'power3.in', stagger: 0.05 })
-      .add(markReady, '-=0.1')
+      .add(unlock, '-=0.1')
       .to(el, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=0.15')
       .set(el, { display: 'none' });
   }, []);
@@ -80,7 +82,6 @@ export function Preloader() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener('load', onLoad); document.body.classList.remove('is-loading'); };
   }, [show, finish]);
 
-  useEffect(() => { if (done.current) document.body.classList.remove('is-loading'); });
 
   if (!show) return null;
   return (
